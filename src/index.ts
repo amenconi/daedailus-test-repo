@@ -15,4 +15,4 @@ export type { IApiService, IApiServiceConfig, IRequestOptions } from './services
 
 // Components
 export { Button } from './components/Button.js';
-export type { ButtonProps, ButtonElement } from './components/Button.js';
+export type { IButtonProps, IButtonElement } from './components/Button.js';
