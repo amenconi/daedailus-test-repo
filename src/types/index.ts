@@ -40,6 +40,16 @@ export interface IProductCreateInput {
   inStock?: boolean;
 }
 
+// Order-related types
+export interface IOrder {
+  id: string;
+  userId: string;
+  items: Array<{ productId: string; quantity: number }>;
+  totalAmount: number;
+  status: StatusType;
+  createdAt: Date;
+}
+
 // API response types
 export interface IApiResponse<T> {
   data: T;
