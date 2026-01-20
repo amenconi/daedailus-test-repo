@@ -100,6 +100,18 @@ export function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+/**
+ * Returns a personalized greeting message
+ * @param name - The name to greet
+ * @returns Greeting message 'Hello, {name}!' or 'Hello, friend!' if name is empty
+ */
+export function greet(name: string): string {
+  if (name.length === 0) {
+    return 'Hello, friend!';
+  }
+  return `Hello, ${name}!`;
+}
+
 // Constants
 export const MAX_RETRIES = 3;
 export const DEFAULT_PAGE_SIZE = 20;
