@@ -122,7 +122,15 @@ describe('capitalize', () => {
     expect(capitalize('Hello')).toBe('Hello');
   });
 
-  it('should only capitalize first letter', () => {
-    expect(capitalize('hELLO wORLD')).toBe('HELLO wORLD');
+  it('should capitalize first letter and lowercase the rest', () => {
+    expect(capitalize('hELLO wORLD')).toBe('Hello world');
+  });
+
+  it('should handle single character', () => {
+    expect(capitalize('a')).toBe('A');
+  });
+
+  it('should handle single character uppercase', () => {
+    expect(capitalize('A')).toBe('A');
   });
 });
