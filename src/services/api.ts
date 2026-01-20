@@ -57,7 +57,7 @@ export function createApiService(config: IApiServiceConfig): IApiService {
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-          const error: IApiError = await response.json();
+          const error = (await response.json()) as IApiError;
           throw new ApiError(error.message, error.code, response.status);
         }
 
