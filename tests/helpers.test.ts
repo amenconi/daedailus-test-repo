@@ -12,6 +12,7 @@ import {
   truncate,
   isDefined,
   capitalize,
+  greet,
 } from '../src/utils/helpers.js';
 
 describe('generateId', () => {
@@ -124,5 +125,23 @@ describe('capitalize', () => {
 
   it('should only capitalize first letter', () => {
     expect(capitalize('hELLO wORLD')).toBe('HELLO wORLD');
+  });
+});
+
+describe('greet', () => {
+  it('should return personalized greeting for non-empty name', () => {
+    expect(greet('Alice')).toBe('Hello, Alice!');
+  });
+
+  it('should return default greeting for empty string', () => {
+    expect(greet('')).toBe('Hello, friend!');
+  });
+
+  it('should handle names with spaces', () => {
+    expect(greet('John Doe')).toBe('Hello, John Doe!');
+  });
+
+  it('should handle single character names', () => {
+    expect(greet('A')).toBe('Hello, A!');
   });
 });

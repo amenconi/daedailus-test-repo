@@ -91,13 +91,25 @@ export function isDefined<T>(value: T | null | undefined): value is T {
 }
 
 /**
- * Capitalizes the first letter of a string
+ * Capitalizes the first letter of a string and lowercases the rest
  * @param str - The string to capitalize
- * @returns Capitalized string
+ * @returns Capitalized string with rest lowercased
  */
 export function capitalize(str: string): string {
   if (str.length === 0) return str;
-  return str.charAt(0).toUpperCase() + str.slice(1);
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+
+/**
+ * Returns a personalized greeting message
+ * @param name - The name to greet
+ * @returns Greeting message 'Hello, {name}!' or 'Hello, friend!' if name is empty
+ */
+export function greet(name: string): string {
+  if (name.length === 0) {
+    return 'Hello, friend!';
+  }
+  return `Hello, ${name}!`;
 }
 
 // Constants
