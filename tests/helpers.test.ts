@@ -12,6 +12,7 @@ import {
   truncate,
   isDefined,
   capitalize,
+  formatCurrency,
 } from '../src/utils/helpers.js';
 
 describe('generateId', () => {
@@ -124,5 +125,48 @@ describe('capitalize', () => {
 
   it('should only capitalize first letter', () => {
     expect(capitalize('hELLO wORLD')).toBe('HELLO wORLD');
+  });
+});
+
+describe('formatCurrency', () => {
+  it('should format positive number with USD by default', () => {
+    expect(formatCurrency(1234.56)).toBe('$1,234.56');
+  });
+
+  it('should format negative number with parentheses', () => {
+    expect(formatCurrency(-1234.56)).toBe('($1,234.56)');
+  });
+
+  it('should format with EUR currency', () => {
+    expect(formatCurrency(1234.56, 'EUR')).toBe('€1,234.56');
+  });
+
+  it('should format with GBP currency', () => {
+    expect(formatCurrency(1234.56, 'GBP')).toBe('£1,234.56');
+  });
+
+  it('should handle zero', () => {
+    expect(formatCurrency(0)).toBe('$0.00');
+  });
+
+  it('should handle small amounts', () => {
+    expect(formatCurrency(0.99)).toBe('$0.99');
+  });
+
+  it('should handle large amounts with thousand separators', () => {
+    expect(formatCurrency(1234567.89)).toBe('$1,234,567.89');
+  });
+
+  it('should handle negative zero', () => {
+    expect(formatCurrency(-0)).toBe('$0.00');
+  });
+
+  it('should format negative EUR with parentheses', () => {
+    expect(formatCurrency(-5000, 'EUR')).toBe('(€5,000.00)');
+  });
+
+  it('should always show two decimal places', () => {
+    expect(formatCurrency(100)).toBe('$100.00');
+    expect(formatCurrency(100.5)).toBe('$100.50');
   });
 });

@@ -100,6 +100,33 @@ export function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+/**
+ * Formats a number as a currency string
+ * @param amount - The numeric amount to format
+ * @param currency - The currency code (default: 'USD')
+ * @returns Formatted currency string with proper locale formatting
+ * @example
+ * formatCurrency(1234.56) // '$1,234.56'
+ * formatCurrency(-1234.56) // '($1,234.56)'
+ * formatCurrency(1234.56, 'EUR') // '€1,234.56'
+ */
+export function formatCurrency(amount: number, currency = 'USD'): string {
+  const isNegative = amount < 0;
+  const absoluteAmount = Math.abs(amount);
+
+  const formatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const formatted = formatter.format(absoluteAmount);
+
+  // Wrap negative numbers in parentheses instead of using minus sign
+  return isNegative ? `(${formatted})` : formatted;
+}
+
 // Constants
 export const MAX_RETRIES = 3;
 export const DEFAULT_PAGE_SIZE = 20;
