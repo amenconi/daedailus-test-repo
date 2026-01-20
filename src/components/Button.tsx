@@ -8,7 +8,7 @@
 // Note: This is a simplified React-like component for testing purposes
 // In a real project, this would import React
 
-export interface ButtonProps {
+export interface IButtonProps {
   /** Button label text */
   label: string;
   /** Click handler */
@@ -30,7 +30,7 @@ export interface ButtonProps {
 /**
  * Gets the CSS classes for the button variant
  */
-function getVariantClasses(variant: ButtonProps['variant']): string {
+function getVariantClasses(variant: IButtonProps['variant']): string {
   switch (variant) {
     case 'primary':
       return 'bg-blue-600 text-white hover:bg-blue-700';
@@ -46,7 +46,7 @@ function getVariantClasses(variant: ButtonProps['variant']): string {
 /**
  * Gets the CSS classes for the button size
  */
-function getSizeClasses(size: ButtonProps['size']): string {
+function getSizeClasses(size: IButtonProps['size']): string {
   switch (size) {
     case 'sm':
       return 'px-3 py-1.5 text-sm';
@@ -63,14 +63,14 @@ function getSizeClasses(size: ButtonProps['size']): string {
  *
  * @example
  * ```tsx
- * <Button
+ * <button
  *   label="Click me"
  *   variant="primary"
  *   onClick={() => console.log('clicked')}
  * />
  * ```
  */
-export function Button(props: ButtonProps): ButtonElement {
+export function button(props: IButtonProps): IButtonElement {
   const {
     label,
     onClick,
@@ -112,7 +112,7 @@ export function Button(props: ButtonProps): ButtonElement {
  * Button element representation
  * (Simplified for testing - in real React this would be JSX.Element)
  */
-export interface ButtonElement {
+export interface IButtonElement {
   type: string;
   props: {
     type: 'button' | 'submit' | 'reset';
@@ -123,4 +123,4 @@ export interface ButtonElement {
   children: string;
 }
 
-export default Button;
+export default button;

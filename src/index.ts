@@ -14,5 +14,5 @@ export { createApiService, apiService, ApiError } from './services/api.js';
 export type { IApiService, IApiServiceConfig, IRequestOptions } from './services/api.js';
 
 // Components
-export { Button } from './components/Button.js';
-export type { ButtonProps, ButtonElement } from './components/Button.js';
+export { button } from './components/Button.js';
+export type { IButtonProps, IButtonElement } from './components/Button.js';
